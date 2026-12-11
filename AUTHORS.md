@@ -1,0 +1,23 @@
+# Authors & Attribution
+
+## Lean 4 Formalization
+
+- **Christopher Hamilton** ([`github.com/hamiltoneyeinc/erdos856-lean`](https://github.com/hamiltoneyeinc/erdos856-lean), ORCID [`0009-0007-5367-8615`](https://orcid.org/0009-0007-5367-8615), `christopherhamiltonresearch@gmail.com`) — Kernel-checked Lean 4 (`v4.33.1`, Mathlib `v4.33.1`) formalization of Theorem 1 (Eqs. 1–3) for **Erdős Problem #856** (`FormalConjectures/ErdosProblems/856.lean` @ `b6773f77069e401e54945f65ec5daab2d0854af1`, `JSP-000709`), including a self-contained Mathlib-only proof of Mertens' first and second theorems (`Erdos856/Mertens.lean`). All audited declarations across all 7 declaration-bearing modules (`Erdos856/*.lean`) depend strictly on `[propext, Classical.choice, Quot.sound]`, with zero `sorry`, zero `admit`, zero custom axioms, and zero `native_decide` / `bv_decide`, and pass module-by-module `lake env leanchecker` replay.
+- **Role separation:** This repository claims **Lean 4 formalization credit only**. It does **not** claim mathematical-solver credit.
+- **AI assistance disclosure:** Formalization engineering, mathematical/scope review, and verification checks were assisted by Google Gemini, Anthropic Claude, and OpenAI Codex. Every theorem in this repository is checked inside the Lean 4 kernel and replayed independently by `leanchecker`.
+
+## Mathematical Attribution & Scope
+
+- **Adam Henriksson** (December 8, 2026): *"Finite formulas for harmonic sums avoiding equal least common multiples"* (revised preprint v1.1 on GitHub at commit [`47a81628bd5b3e09309c3fa13199d28c908edf21`](https://github.com/adkn-ox/erdos-number-theory-preprints/blob/47a81628bd5b3e09309c3fa13199d28c908edf21/erdos-856/Erdos-856-harmonic-lcm.pdf), equation numbers in this repository refer to v1.1; public v1 deposit on Zenodo [`24963758`](https://zenodo.org/records/24963758); submitted for mathematical-solver review in [`TheJustinSunPrize/awards#5727`](https://github.com/TheJustinSunPrize/awards/pull/5727); independent mathematical review pending).
+  - **Formalized in this repository:** Theorem 1 (Eqs. 1–3, `Erdos856.erdos_856` and the uniform-in-`k` theorem `Erdos856.erdos_856_uniform`, using the upstream `FormalConjectures/ErdosProblems/856.lean` definitions and theorem statement verbatim with the answer placeholder instantiated by the prime-free finite formula `A_k(s(N))`), the §2 coordinate/labeling transfers (`Erdos856/Labeling.lean`), the generic Eq. (1) inclusion–exclusion polynomial normalized-degree identity (`phiMax_eq_normalized_deg_poly`) and its direct Eq. (2) specialization to `A_k(s)` (`A_eq_normalized_deg_poly`), the §3 squarefree/powerful upper bound (`erdos_856_upper`), and the §4 lower bound (`erdos_856_lower`), backed by a self-contained Mathlib-only proof of Mertens' first and second theorems (`Erdos856/Mertens.lean`).
+  - **Explicitly out of scope:** Theorem 2 (the binned `1 + O(s^{-3})` relative-error formula, including its PNT-error and GRH-conditional variants in Sections 5–8) is **not** formalized here. Theorem 1 proves `f_k(N) = Θ(A_k(s(N)))` with absolute constants uniform in `k ≥ 3`; it does not evaluate an elementary power exponent of `log N`.
+- **Paul Erdős** (1970): *"Some extremal problems in combinatorial number theory"*, Mathematical Essays Dedicated to A. J. Macintyre (1970), 123–133 — original problem statement and `f_k(N) ≪ log N / log log N` upper bound.
+- **Q. Tang and S. Zhang** (2025): *"Harmonic LCM patterns and sunflower-free capacity"*, [arXiv:2512.20055](https://arxiv.org/abs/2512.20055).
+- **P. Chojecki** (April 2026): *"Weighted sunflower pressure and the exact polylogarithmic exponent in harmonic LCM patterns"* (logarithmic exponent).
+- **Y. Luo, R. Yang, and K. Zhu** (2026): *"The exponent of harmonic LCM avoidance"*, [arXiv:2609.07268](https://arxiv.org/abs/2609.07268) (logarithmic exponent).
+- **Google DeepMind `formal-conjectures`** (Copyright 2026 The Formal Conjectures Authors, Apache License 2.0): Upstream Lean 4 target definitions and theorem statement in [`FormalConjectures/ErdosProblems/856.lean`](https://github.com/google-deepmind/formal-conjectures/blob/b6773f77069e401e54945f65ec5daab2d0854af1/FormalConjectures/ErdosProblems/856.lean).
+
+## Licenses
+
+- Original formalization code and documentation in this repository are licensed under the **MIT License** — see [`LICENSE`](LICENSE).
+- Upstream definitions and statements copied from `google-deepmind/formal-conjectures` (`FormalConjectures/ErdosProblems/856.lean` @ `b6773f77069e401e54945f65ec5daab2d0854af1`) in `Erdos856/Defs.lean` remain under the **Apache License 2.0** — see [`LICENSE-APACHE`](LICENSE-APACHE).

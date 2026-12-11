@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this Lean 4 formalization of Erdős Problem #856, please cite it using the metadata below."
+type: software
+title: "erdos856-lean: Pure-Kernel Lean 4 Formalization of Harmonic LCM Order Estimates for Erdős Problem #856"
+version: 1.0.0
+date-released: 2026-12-10
+authors:
+  - family-names: Hamilton
+    given-names: Christopher
+    email: christopherhamiltonresearch@gmail.com
+    orcid: "https://orcid.org/0009-0007-5367-8615"
+    affiliation: Independent Researcher
+repository-code: https://github.com/hamiltoneyeinc/erdos856-lean
+url: https://hamiltoneyeinc.github.io/
+license: MIT
+keywords:
+  - Lean 4
+  - Mathlib
+  - formal verification
+  - Erdos problems
+  - number theory
+  - harmonic sums
+  - least common multiple
+  - FormalConjectures
+  - JSP-000709

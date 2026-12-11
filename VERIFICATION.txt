@@ -1,0 +1,57 @@
+# Erdos856 Kernel Verification Record
+Date: 2026-12-11T00:07:10Z
+Toolchain: leanprover/lean4:v4.33.1
+Mathlib manifest: lake-manifest.json (v4.33.1)
+
+## 1. Lake Build (all 7 declaration-bearing modules + root barrel)
+✔ [8710/8714] Built Erdos856.LowerBound (4.5s)
+✔ [8711/8714] Built Erdos856.Theorem1 (2.6s)
+✔ [8712/8714] Built Erdos856.Main (2.6s)
+✔ [8713/8714] Built Erdos856 (2.5s)
+Build completed successfully (8714 jobs).
+
+## 2. Axiom Audit and Fully Qualified Statement Lock
+'Erdos856.erdos_856' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos856.erdos_856_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos856.main_package' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos856.erdos_856_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos856.erdos_856_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos856.labeling_observation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos856.phiMax_eq_normalized_deg_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos856.A_eq_normalized_deg_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos856.mertens_first_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos856.mertens_second_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+## 3. Hygiene Scan
+$ grep -rnE "\b(sorry|admit|axiom|native_decide|bv_decide|unsafe|implemented_by|extern|opaque|debug\.skipKernelTC|ofReduceBool)\b" Erdos856.lean Erdos856/ lakefile.toml
+0 matches (sorry|admit|axiom|native_decide|bv_decide|unsafe|implemented_by|extern|opaque|debug.skipKernelTC|ofReduceBool)
+
+## 4. External Kernel Replay (lake env leanchecker module-by-module)
+Checking Erdos856.Defs ...
+PASS Erdos856.Defs
+Checking Erdos856.Mertens ...
+PASS Erdos856.Mertens
+Checking Erdos856.Labeling ...
+PASS Erdos856.Labeling
+Checking Erdos856.UpperBound ...
+PASS Erdos856.UpperBound
+Checking Erdos856.LowerBound ...
+PASS Erdos856.LowerBound
+Checking Erdos856.Theorem1 ...
+PASS Erdos856.Theorem1
+Checking Erdos856.Main ...
+PASS Erdos856.Main
+
+## 5. Verified Lean Source Checksums
+f411223a9b5e075e7d0ce807d5595d5ef577aecc148243cf4fb9036a0a4a6506  Erdos856.lean
+ed4852021144b747ce24dcfcf7e89bbd9a754ed4a6f20444d342cd354ff18cdb  Erdos856/Defs.lean
+c84edb7babef5a871fdd8782b51fe06ac8f431dfb3d622f8c3d95b74ee37ec42  Erdos856/Labeling.lean
+a6f295327936fa52a78647126c5abc31882f84f591282f5744ac208f1f709451  Erdos856/LowerBound.lean
+2aa17b7c0556198fb3ff3ba128090e73637cb08be1617f270892920d749056d5  Erdos856/Main.lean
+e165a69f09db10ba746f88b85ec2ac9bdcf37be7b74485f6d83a82234a128e11  Erdos856/Mertens.lean
+8e03a4580a9ebf8a7f3424b80e36da13fea0c2fe802e2b58169c488bf3958b29  Erdos856/Theorem1.lean
+1ccfc5d2c40195014106ffd66dce7bf36e155a604d3691b3c4df31524f985907  Erdos856/UpperBound.lean
+45ce4e019c54dc7c86d700d7bc0ef9e7a915bec2d245e9d79e6db5e4537ac8f7  AxiomAudit.lean
+3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71  lean-toolchain
+3594f813ed46c3d0069d75b45284340a44f64deb769357792175b5b58c765ea0  lakefile.toml
+c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9  lake-manifest.json
